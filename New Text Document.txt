@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SHAH ZAIN — Student</title>
+
+  <style>
+    :root{
+      --bg: #0f1113;
+      --card: #0b0c0d;
+      --accent-red: #e53935; /* main red */
+      --accent-red-dark: #ab2a26;
+      --text: #f4f4f4;
+    }
+
+    *{box-sizing: border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#081014 0%, #121419 100%);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .card{
+      width:100%;
+      max-width:960px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:22px;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:20px;
+      align-items:center;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.7);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    /* Image column */
+    .photo {
+      width:100%;
+      height:220px;
+      border-radius:10px;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.15));
+      position:relative;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform: scale(1);
+      transition: transform 450ms cubic-bezier(.2,.9,.25,1);
+    }
+    .photo:hover img{ transform: scale(1.06); }
+
+    /* Info column */
+    .info h1{
+      margin:0 0 6px 0;
+      font-size:34px;
+      letter-spacing:0.6px;
+    }
+    .sub{
+      margin:0 0 18px 0;
+      color:rgba(255,255,255,0.8);
+      font-size:15px;
+    }
+
+    /* Red animated button */
+    .btn-hy{
+      display:inline-grid;
+      place-items:center;
+      padding:12px 26px;
+      border-radius:10px;
+      font-weight:700;
+      font-size:18px;
+      color:white;
+      background: linear-gradient(180deg, var(--accent-red), var(--accent-red-dark));
+      border:none;
+      cursor:pointer;
+      box-shadow: 0 8px 20px rgba(229,57,53,0.25), 0 2px 6px rgba(0,0,0,0.35) inset;
+      transform: translateZ(0);
+      will-change: transform, box-shadow;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+      position:relative;
+      overflow:visible;
+    }
+
+    /* subtle pop on press */
+    .btn-hy:active{ transform: translateY(2px) scale(0.995); }
+
+    /* red pulse glow animation behind button */
+    .btn-hy::before{
+      content:"";
+      position:absolute;
+      inset: -8px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 50%, rgba(229,57,53,0.18), rgba(229,57,53,0.05) 40%, transparent 60%);
+      z-index:-1;
+      animation: pulse 2.2s infinite;
+      opacity: 0.95;
+      transition: opacity 200ms;
+    }
+    @keyframes pulse{
+      0%{ transform: scale(0.98); opacity:0.85; }
+      50%{ transform: scale(1.08); opacity:1; }
+      100%{ transform: scale(0.98); opacity:0.85; }
+    }
+
+    /* small greeting bubble that appears on click */
+    .greeting{
+      display:inline-block;
+      margin-left:14px;
+      background: rgba(255,255,255,0.03);
+      color:var(--text);
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:600;
+      border:1px solid rgba(255,255,255,0.04);
+      transform-origin:left center;
+      transform: scale(0.85);
+      opacity:0;
+      transition: transform 260ms cubic-bezier(.2,.9,.25,1), opacity 260ms;
+    }
+    .greeting.show{
+      transform: scale(1);
+      opacity:1;
+    }
+
+    /* small meta text */
+    .meta{
+      margin-top:12px;
+      font-size:13px;
+      color:rgba(255,255,255,0.6);
+    }
+
+    /* responsive */
+    @media (max-width:780px){
+      .card{ grid-template-columns: 1fr; }
+      .photo{ height:260px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <main class="card" role="main" aria-labelledby="title">
+    <div class="photo" aria-hidden="false">
+      <!-- Replace the src path below with your own image path if needed -->
+      <img src="/mnt/data/bmw_car_bumper_191131_1920x1080.jpg" alt="Personal photo of Shah Zain">
+    </div>
+
+    <section class="info" aria-labelledby="title">
+      <h1 id="title">SHAH ZAIN</h1>
+      <p class="sub">I am a student in college</p>
+
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <button class="btn-hy" id="hyBtn" aria-pressed="false" title="Say Hy">Hy</button>
+        <span class="greeting" id="greetBubble" role="status" aria-live="polite">👋 Hi Shah Zain — nice to meet you!</span>
+      </div>
+
+      <p class="meta">
+        Tip: click the red <strong>Hy</strong> button to show a quick greeting. You can also replace the image above with your own photo by changing the <code>src</code>.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    // Get DOM nodes
+    const btn = document.getElementById('hyBtn');
+    const bubble = document.getElementById('greetBubble');
+
+    // Toggle greeting bubble and animate
+    btn.addEventListener('click', () => {
+      const isShown = bubble.classList.contains('show');
+
+      if (!isShown) {
+        // show greeting
+        bubble.classList.add('show');
+        btn.setAttribute('aria-pressed', 'true');
+        // small accessible announcement (also set aria-live on element)
+        bubble.textContent = '👋 Hi SHAH ZAIN — welcome!';
+        // hide after 3 seconds
+        setTimeout(() => {
+          bubble.classList.remove('show');
+          btn.setAttribute('aria-pressed', 'false');
+        }, 3000);
+      } else {
+        // if it's visible and clicked again, hide immediately
+        bubble.classList.remove('show');
+        btn.setAttribute('aria-pressed', 'false');
+      }
+    });
+
+    // Optional: allow pressing Enter/Space to activate button when focused
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        btn.click();
+      }
+    });
+  </script>
+
+</body>
+</html>
